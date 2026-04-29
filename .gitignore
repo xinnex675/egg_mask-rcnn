@@ -1,0 +1,33 @@
+# Python cache
+__pycache__/
+*.py[cod]
+*.pyo
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Tool caches
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+
+# Training artifacts
+outputs/
+*.pth
+*.pt
+*.ckpt
+*.onnx
+*.engine
+
+# Local datasets and test assets
+data/
+test/
+
+# IDE and OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

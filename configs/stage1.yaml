@@ -1,0 +1,44 @@
+seed: 42
+output_dir: outputs/stage1_base
+device: cuda
+num_classes: 2
+class_names: ["background", "egg"]
+
+data:
+  train_sets:
+    - name: eggs_base_train
+      image_dir: data/eggs/train/images
+      ann_file: data/eggs/train/annotations.json
+      include_category_names: ["egg", "egg-chicken", "egg-chicken-crack", "egg-duck", "egg-duck-crack"]
+      collapse_to_one_class: true
+  val_sets:
+    - name: eggs_base_val
+      image_dir: data/eggs/val/images
+      ann_file: data/eggs/val/annotations.json
+      include_category_names: ["egg", "egg-chicken", "egg-chicken-crack", "egg-duck", "egg-duck-crack"]
+      collapse_to_one_class: true
+
+model:
+  score_thresh: 0.4
+  detections_per_img: 256
+  trainable_backbone_layers: 3
+
+train:
+  stage_name: stage1_base
+  epochs: 18
+  batch_size: 4
+  num_workers: 4
+  lr: 0.005
+  weight_decay: 0.0001
+  lr_step_size: 8
+  lr_gamma: 0.2
+  amp: true
+  image_min_size: 640
+  image_max_size: 768
+  grad_clip_norm: 5.0
+  overlap_aug_prob: 0.0
+  weighted_sampling: false
+
+predict:
+  score_threshold: 0.5
+  mask_threshold: 0.5

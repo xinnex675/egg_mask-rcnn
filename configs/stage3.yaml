@@ -1,0 +1,50 @@
+seed: 42
+output_dir: outputs/stage3_occlusion
+device: cuda
+num_classes: 2
+class_names: ["background", "egg"]
+
+data:
+  train_sets:
+    - name: occlusion_v2_train
+      image_dir: data/eggs_occlusion_v2/train/images
+      ann_file: data/eggs_occlusion_v2/train/annotations.json
+      include_category_names: ["egg"]
+      collapse_to_one_class: true
+    - name: dense_tiles_train
+      image_dir: data/eggs_dense_tiles_v1/train/images
+      ann_file: data/eggs_dense_tiles_v1/train/annotations.json
+      include_category_names: ["egg"]
+      collapse_to_one_class: true
+  val_sets:
+    - name: occlusion_v2_val
+      image_dir: data/eggs_occlusion_v2/val/images
+      ann_file: data/eggs_occlusion_v2/val/annotations.json
+      include_category_names: ["egg"]
+      collapse_to_one_class: true
+
+model:
+  score_thresh: 0.3
+  detections_per_img: 512
+  trainable_backbone_layers: 5
+
+train:
+  stage_name: stage3_occlusion
+  epochs: 16
+  batch_size: 2
+  num_workers: 2
+  lr: 0.002
+  weight_decay: 0.0001
+  lr_step_size: 6
+  lr_gamma: 0.2
+  amp: true
+  image_min_size: 896
+  image_max_size: 1280
+  grad_clip_norm: 5.0
+  overlap_aug_prob: 0.7
+  weighted_sampling: true
+  resume_from: outputs/stage2_dense/best.pth
+
+predict:
+  score_threshold: 0.4
+  mask_threshold: 0.5
